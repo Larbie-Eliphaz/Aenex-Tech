@@ -1,0 +1,31 @@
+.process {
+  display: grid;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.process__step {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.process__number {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-accent-500);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.process__title { font-size: 1.15rem; }
+.process__text { color: var(--color-muted); }

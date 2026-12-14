@@ -2,6 +2,7 @@ import Button from '@/components/ui/Button/Button'
 import Section from '@/components/ui/Section/Section'
 import ServiceCard from '@/features/services/ServiceCard/ServiceCard'
 import ProjectCard from '@/features/portfolio/ProjectCard/ProjectCard'
+import CtaBand from '@/components/ui/CtaBand/CtaBand'
 import { services } from '@/data/services'
 import { projects } from '@/data/projects'
 import './Home.css'
@@ -59,13 +60,7 @@ export default function Home() {
       </Section>
 
       {/* Call to action */}
-      <section className="home-cta">
-        <div className="container home-cta__inner">
-          <h2 className="home-cta__title">Have an idea? Let's build it.</h2>
-          <p className="home-cta__text">Tell us what you're working on and we'll get back to you.</p>
-          <Button href="/contact" variant="accent" size="lg">Get in touch</Button>
-        </div>
-      </section>
+      <CtaBand />
     </>
   )
 }
