@@ -1,0 +1,10 @@
+.cta-band {
+  padding-block: var(--space-6);
+  background: linear-gradient(135deg, var(--color-brand-700), var(--color-brand-500));
+  color: #fff;
+  text-align: center;
+}
+
+.cta-band__inner { display: grid; justify-items: center; gap: var(--space-3); }
+.cta-band__title { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+.cta-band__text { max-width: 32rem; color: #e0e7ff; }

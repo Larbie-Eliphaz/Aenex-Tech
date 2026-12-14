@@ -46,13 +46,6 @@
 
 .home__more { display: flex; justify-content: center; margin-top: var(--space-5); }
 
-/* CTA band */
-.home-cta {
-  padding-block: var(--space-6);
-  background: linear-gradient(135deg, var(--color-brand-700), var(--color-brand-500));
-  color: #fff;
-  text-align: center;
-}
 
 .home-cta__inner { display: grid; justify-items: center; gap: var(--space-3); }
 .home-cta__title { font-size: clamp(1.75rem, 5vw, 2.5rem); }
