@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import './Button.css'
 
 export default function Button({
@@ -10,10 +11,11 @@ export default function Button({
   const className = `btn btn--${variant} btn--${size}`
 
   if (href) {
-    return (
-      <a href={href} className={className} {...props}>
-        {children}
-      </a>
+    const external = /^(https?:|mailto:|tel:)/.test(href)
+    return external ? (
+      <a href={href} className={className} {...props}>{children}</a>
+    ) : (
+      <Link to={href} className={className} {...props}>{children}</Link>
     )
   }
 
