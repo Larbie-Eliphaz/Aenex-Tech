@@ -1,0 +1,15 @@
+.value-card { display: grid; gap: var(--space-2); align-content: start; }
+
+.value-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--color-brand-50);
+  color: var(--color-accent-600);
+}
+
+.value-card__title { font-size: 1.15rem; }
+.value-card__text { color: var(--color-muted); }

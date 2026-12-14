@@ -1,0 +1,20 @@
+.about__story {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.about__heading { margin-bottom: var(--space-3); font-size: clamp(1.5rem, 4vw, 2rem); }
+.about__text { color: var(--color-muted); }
+.about__text + .about__text { margin-top: var(--space-3); }
+
+.about__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.about__grid--team { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+
+@media (min-width: 768px) {
+  .about__story { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+}
