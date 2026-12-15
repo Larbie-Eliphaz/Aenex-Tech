@@ -19,3 +19,4 @@
 }
 
 .layout__skip:focus { top: 1rem; }
+.layout__main:focus { outline: none; }
