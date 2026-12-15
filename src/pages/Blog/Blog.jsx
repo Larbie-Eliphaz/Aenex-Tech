@@ -1,35 +1,41 @@
-import { useMemo, useState } from 'react'
-import PageHeader from '@/components/ui/PageHeader/PageHeader'
-import Section from '@/components/ui/Section/Section'
-import CtaBand from '@/components/ui/CtaBand/CtaBand'
-import CategoryFilter from '@/features/portfolio/CategoryFilter/CategoryFilter'
-import PostCard from '@/features/blog/PostCard/PostCard'
-import { getPosts } from '@/lib/api'
-import { useAsync } from '@/lib/useAsync'
-import './Blog.css'
+import { useMemo, useState } from "react";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Section from "@/components/ui/Section/Section";
+import CtaBand from "@/components/ui/CtaBand/CtaBand";
+import CategoryFilter from "@/features/portfolio/CategoryFilter/CategoryFilter";
+import PostCard from "@/features/blog/PostCard/PostCard";
+import { getPosts } from "@/lib/api";
+import { useAsync } from "@/lib/useAsync";
+import Seo from '@/components/Seo/Seo'
+import "./Blog.css";
 
 export default function Blog() {
-  const { data: posts, loading, error } = useAsync(getPosts)
-  const [category, setCategory] = useState('All')
-  const [query, setQuery] = useState('')
+  const { data: posts, loading, error } = useAsync(getPosts);
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
 
   const categories = useMemo(
-    () => ['All', ...new Set((posts ?? []).map((p) => p.category))],
+    () => ["All", ...new Set((posts ?? []).map((p) => p.category))],
     [posts],
-  )
+  );
 
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = query.trim().toLowerCase();
     return (posts ?? []).filter((p) => {
-      const matchesCategory = category === 'All' || p.category === category
+      const matchesCategory = category === "All" || p.category === category;
       const matchesQuery =
-        !q || `${p.title} ${p.excerpt} ${p.tags.join(' ')}`.toLowerCase().includes(q)
-      return matchesCategory && matchesQuery
-    })
-  }, [posts, category, query])
+        !q ||
+        `${p.title} ${p.excerpt} ${p.tags.join(" ")}`.toLowerCase().includes(q);
+      return matchesCategory && matchesQuery;
+    });
+  }, [posts, category, query]);
 
   return (
     <>
+      <Seo
+        title="Blog"
+        description="Project write-ups, lessons and practical tips on design, development and deployment from the Aenex Tech team."
+      />
       <PageHeader
         eyebrow="The Aenex blog"
         title="Updates, projects and lessons"
@@ -57,7 +63,11 @@ export default function Blog() {
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </label>
-              <CategoryFilter categories={categories} active={category} onChange={setCategory} />
+              <CategoryFilter
+                categories={categories}
+                active={category}
+                onChange={setCategory}
+              />
             </div>
 
             {visible.length > 0 ? (
@@ -79,5 +89,5 @@ export default function Blog() {
         label="Start a project"
       />
     </>
-  )
+  );
 }

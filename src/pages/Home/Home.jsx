@@ -3,6 +3,7 @@ import Section from "@/components/ui/Section/Section";
 import ServiceCard from "@/features/services/ServiceCard/ServiceCard";
 import ProjectCard from "@/features/portfolio/ProjectCard/ProjectCard";
 import CtaBand from "@/components/ui/CtaBand/CtaBand";
+import Seo from '@/components/Seo/Seo'
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import "./Home.css";
@@ -10,6 +11,7 @@ import "./Home.css";
 export default function Home() {
   return (
     <>
+      <Seo />
       {/* Hero */}
       <section className="home-hero">
         <div className="container home-hero__inner">
