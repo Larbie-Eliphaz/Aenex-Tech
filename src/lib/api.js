@@ -32,3 +32,22 @@ export async function getPostBySlug(slug) {
   return res.json()
 }
 */
+
+export async function sendMessage(payload) {
+  await delay(800)
+  console.log('Mock message sent:', payload) // visible in the browser console
+  return { ok: true }
+}
+
+/* LATER, with the backend:
+
+export async function sendMessage(payload) {
+  const res = await fetch(`${API}/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!res.ok) throw new Error('Failed to send message')
+  return res.json()
+}
+*/

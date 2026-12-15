@@ -1,0 +1,71 @@
+.contact-form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.contact-form__row { display: grid; gap: var(--space-4); }
+.contact-form__field { display: grid; gap: var(--space-1); }
+.contact-form__field label { font-size: 0.9rem; font-weight: 600; }
+
+.contact-form__field input,
+.contact-form__field select,
+.contact-form__field textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.contact-form__field textarea { resize: vertical; }
+
+.contact-form__field input:focus-visible,
+.contact-form__field select:focus-visible,
+.contact-form__field textarea:focus-visible {
+  outline: 3px solid var(--color-brand-100);
+  border-color: var(--color-brand-500);
+}
+
+.contact-form__field [aria-invalid='true'] { border-color: #b91c1c; }
+
+.contact-form__error { font-size: 0.85rem; color: #b91c1c; }
+
+.contact-form__alert {
+  padding: var(--space-3);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  color: #b91c1c;
+}
+
+/* Honeypot: off-screen rather than display:none, since some bots skip hidden fields */
+.contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Success state */
+.contact-form--done {
+  justify-items: center;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.contact-form--done svg { color: var(--color-accent-500); }
+.contact-form__done-title { color: var(--color-ink); }
+
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+@media (min-width: 600px) {
+  .contact-form { padding: var(--space-5); }
+  .contact-form__row { grid-template-columns: 1fr 1fr; }
+}

@@ -21,7 +21,7 @@ export default function ServiceDetail({
         </span>
         <h2 className="service-detail__title">{title}</h2>
         <p className="service-detail__text">{longDescription}</p>
-        <Button href="/contact" variant="outline" size="sm">Request this service</Button>
+        <Button href={`/contact?service=${id}`} variant="outline" size="sm">Request this service</Button>
       </div>
 
       <div className="service-detail__panel">
