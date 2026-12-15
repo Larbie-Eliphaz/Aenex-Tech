@@ -1,0 +1,25 @@
+.contact__layout { display: grid; gap: var(--space-5); align-items: start; }
+
+.contact__heading { font-size: clamp(1.5rem, 4vw, 2rem); }
+.contact__lead { margin-top: var(--space-2); color: var(--color-muted); }
+
+.contact__list { display: grid; gap: var(--space-4); margin-top: var(--space-4); padding: 0; list-style: none; }
+.contact__item { display: flex; align-items: flex-start; gap: var(--space-3); }
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+  background: var(--color-brand-50);
+  color: var(--color-brand-500);
+}
+
+.contact__label { font-size: 0.85rem; font-weight: 600; color: var(--color-muted); }
+.contact__value:hover { color: var(--color-brand-500); }
+
+@media (min-width: 900px) {
+  .contact__layout { grid-template-columns: 1fr 1.5fr; gap: var(--space-6); }
+}
