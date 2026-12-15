@@ -1,14 +1,19 @@
-import PageHeader from '@/components/ui/PageHeader/PageHeader'
-import Section from '@/components/ui/Section/Section'
-import CtaBand from '@/components/ui/CtaBand/CtaBand'
-import ServiceDetail from '@/features/services/ServiceDetail/ServiceDetail'
-import ProcessSteps from '@/features/services/ProcessSteps/ProcessSteps'
-import { services } from '@/data/services'
-import { processSteps } from '@/data/process'
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import Section from "@/components/ui/Section/Section";
+import CtaBand from "@/components/ui/CtaBand/CtaBand";
+import ServiceDetail from "@/features/services/ServiceDetail/ServiceDetail";
+import ProcessSteps from "@/features/services/ProcessSteps/ProcessSteps";
+import { services } from "@/data/services";
+import { processSteps } from "@/data/process";
+import Seo from '@/components/Seo/Seo'
 
 export default function Services() {
   return (
     <>
+      <Seo
+        title="Services"
+        description="Infographics and multimedia, website building, web apps, mobile apps, website maintenance and cloud deployment from Aenex Tech."
+      />
       <PageHeader
         eyebrow="Our services"
         title="Everything you need to launch and grow online"
@@ -35,5 +40,5 @@ export default function Services() {
         label="Talk to us"
       />
     </>
-  )
+  );
 }
