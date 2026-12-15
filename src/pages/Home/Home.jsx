@@ -1,11 +1,11 @@
-import Button from '@/components/ui/Button/Button'
-import Section from '@/components/ui/Section/Section'
-import ServiceCard from '@/features/services/ServiceCard/ServiceCard'
-import ProjectCard from '@/features/portfolio/ProjectCard/ProjectCard'
-import CtaBand from '@/components/ui/CtaBand/CtaBand'
-import { services } from '@/data/services'
-import { projects } from '@/data/projects'
-import './Home.css'
+import Button from "@/components/ui/Button/Button";
+import Section from "@/components/ui/Section/Section";
+import ServiceCard from "@/features/services/ServiceCard/ServiceCard";
+import ProjectCard from "@/features/portfolio/ProjectCard/ProjectCard";
+import CtaBand from "@/components/ui/CtaBand/CtaBand";
+import { services } from "@/data/services";
+import { projects } from "@/data/projects";
+import "./Home.css";
 
 export default function Home() {
   return (
@@ -15,15 +15,20 @@ export default function Home() {
         <div className="container home-hero__inner">
           <p className="home-hero__eyebrow">Aenex Tech</p>
           <h1 className="home-hero__title">
-            Where <span className="home-hero__highlight">bold ideas</span> meet smart tech
+            Where <span className="home-hero__highlight">bold ideas</span> meet
+            smart tech
           </h1>
           <p className="home-hero__text">
-            We design and build websites, web and mobile apps, and multimedia content,
-            then deploy and maintain them so you can focus on growing.
+            We design and build websites, web and mobile apps, and multimedia
+            content, then deploy and maintain them so you can focus on growing.
           </p>
           <div className="home-hero__actions">
-            <Button href="/contact" variant="accent" size="lg">Start a project</Button>
-            <Button href="/portfolio" variant="outline" size="lg">See our work</Button>
+            <Button href="/contact" variant="accent" size="lg">
+              Start a project
+            </Button>
+            <Button href="/portfolio" variant="outline" size="lg">
+              See our work
+            </Button>
           </div>
         </div>
       </section>
@@ -35,11 +40,18 @@ export default function Home() {
       >
         <div className="home__grid">
           {services.map((s) => (
-            <ServiceCard key={s.id} title={s.title} description={s.description} icon={s.icon} />
+            <ServiceCard
+              key={s.id}
+              title={s.title}
+              description={s.description}
+              icon={s.icon}
+            />
           ))}
         </div>
         <div className="home__more">
-          <Button href="/services" variant="outline">Explore all services</Button>
+          <Button href="/services" variant="outline">
+            Explore all services
+          </Button>
         </div>
       </Section>
 
@@ -50,17 +62,19 @@ export default function Home() {
         alt
       >
         <div className="home__grid">
-          {projects.map((p) => (
+          {projects.slice(0, 3).map((p) => (
             <ProjectCard key={p.id} {...p} />
           ))}
         </div>
         <div className="home__more">
-          <Button href="/portfolio" variant="outline">View full portfolio</Button>
+          <Button href="/portfolio" variant="outline">
+            View full portfolio
+          </Button>
         </div>
       </Section>
 
       {/* Call to action */}
       <CtaBand />
     </>
-  )
+  );
 }
