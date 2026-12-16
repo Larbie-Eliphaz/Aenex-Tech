@@ -33,14 +33,10 @@
 }
 
 @media (min-width: 1000px) {
-  .about__grid--team { grid-template-columns: repeat(3, 1fr); }
+  .about__grid--team { grid-template-columns: repeat(4, 1fr); }
 }
 
-@media (min-width: 1000px) {
-  .about__grid--team > :last-child:nth-child(3n + 1) {
-    grid-column: 2;
-  }
-}
+
 
 @media (min-width: 768px) {
   .about__purpose { grid-template-columns: 1fr 1fr; }
