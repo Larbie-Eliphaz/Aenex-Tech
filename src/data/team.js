@@ -29,6 +29,6 @@ export const team = [
     role: "Lead Full-Stack Web Developer & Data Analyst",
     bio: "Combining full-stack web engineering with analytical precision, Larbie Eliphaz leads end-to-end web architecture and data-driven product strategy at Aenex Tech. Beyond building responsive, scalable web applications, they translate raw operational and user data into actionable insights and clear KPI dashboards—helping both Aenex Tech and its clients make smarter, evidence-backed decisions.",
     portfolio: "eliphaz-portfolio.netlify.app",
-    // photo:'/team/larbie-eliphaz.jpg'
+    photo: "/team/eliphaz.jpeg",
   },
 ];
