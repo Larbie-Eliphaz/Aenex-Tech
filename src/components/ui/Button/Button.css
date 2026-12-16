@@ -25,3 +25,6 @@
 
 .btn--outline { border-color: var(--color-brand-500); color: var(--color-brand-500); background: transparent; }
 .btn--outline:hover { background: var(--color-brand-50); }
+
+.btn--danger { background: #b91c1c; color: #fff; }
+.btn--danger:hover { background: #991b1b; }
