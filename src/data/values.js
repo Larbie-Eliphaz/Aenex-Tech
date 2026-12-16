@@ -1,11 +1,7 @@
 import { Layers, Focus, Zap, Heart, Compass } from 'lucide-react'
 
 export const values = [
-  {
-    title: 'Unified Craft',
-    text: 'Code and design are inseparable. We build products where engineering precision and visual clarity reinforce each other.',
-    icon: Layers,
-  },
+
   {
     title: 'Clarity Over Clutter',
     text: 'Whether architecting an app or designing an infographic, we strip away noise to make complex information effortless to understand and use.',

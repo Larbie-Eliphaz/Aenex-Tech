@@ -11,13 +11,18 @@
 .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 
 /* ---------- Cover variant: full-width photo ---------- */
-.team-card__cover { aspect-ratio: 4 / 3; background: var(--color-brand-50); }
+.team-card__cover {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-brand-50);
+}
 
 .team-card__photo {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top; /* keeps faces in frame when cropping */
+  object-position: center top;
 }
 
 .team-card__placeholder {
