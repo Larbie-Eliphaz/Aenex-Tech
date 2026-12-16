@@ -4,23 +4,31 @@ export const team = [
     name: "Mr. Augustine Appiah",
     role: "Lead UI/UX Designer & Multimedia Producer",
     bio: "Combining intuitive interface design with compelling visual storytelling, Mr. Augustine Appiah shapes how users see, feel, and interact with Aenex Tech’s work. They lead product UI/UX, data-driven infographics, and multimedia production—turning complex concepts into clear, engaging visual experiences.",
+    portfolio: "augustine-appiah-portfolio.netlify.app",
+    // photo:'/team/augustine-appiah.jpg'
   },
   {
     id: "2",
     name: "Isaac Nii Quaye",
     role: "Lead Full-Stack Web Developer",
     bio: "Focused on turning complex ideas into responsive, reliable web applications, Isaac Nii Quaye leads end-to-end web architecture and frontend-to-backend integration at Aenex Tech. With a sharp eye for performance and clean code, they ensure every digital product is built to scale smoothly from day one.",
+    portfolio: "isaac-nii-quaye-portfolio.netlify.app",
+    // photo:'/team/isaac-nii-quaye.jpg'
   },
   {
     id: "3",
     name: "Paintsil Kofi Lawrence",
     role: "Cloud Infrastructure Engineer",
     bio: "Paintsil Kofi Lawrence architects the cloud backbone that keeps Aenex Tech’s applications fast, secure, and always online. From automated deployment pipelines and server scaling to database optimization and cloud security, they ensure every platform runs reliably under real-world demand.",
+    portfolio: "paintsil-kofi-lawrence-portfolio.netlify.app",
+    // photo:'/team/paintsil-kofi-lawrence.jpg'
   },
   {
     id: "4",
     name: "Larbie Eliphaz",
     role: "Lead Full-Stack Web Developer & Data Analyst",
     bio: "Combining full-stack web engineering with analytical precision, Larbie Eliphaz leads end-to-end web architecture and data-driven product strategy at Aenex Tech. Beyond building responsive, scalable web applications, they translate raw operational and user data into actionable insights and clear KPI dashboards—helping both Aenex Tech and its clients make smarter, evidence-backed decisions.",
+    portfolio: "eliphaz-portfolio.netlify.app",
+    // photo:'/team/larbie-eliphaz.jpg'
   },
 ];
