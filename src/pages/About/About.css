@@ -22,7 +22,25 @@
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 
-.about__grid--team { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.about__grid--team {
+  grid-template-columns: 1fr; /* phones */
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) {
+  .about__grid--team { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .about__grid--team { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .about__grid--team > :last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+}
 
 @media (min-width: 768px) {
   .about__purpose { grid-template-columns: 1fr 1fr; }
