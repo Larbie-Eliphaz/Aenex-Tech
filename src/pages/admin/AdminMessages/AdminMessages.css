@@ -1,0 +1,46 @@
+.admin-messages__filters .filter { justify-content: flex-start; margin-bottom: var(--space-4); }
+
+.admin-messages__list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+
+.admin-messages__item {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.admin-messages__item--unread { border-left-color: var(--color-accent-700); }
+
+.admin-messages__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+
+.admin-messages__name { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; }
+.admin-messages__email { font-size: 0.9rem; color: var(--color-muted); }
+
+.admin-messages__new {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-700);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.admin-messages__meta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Keeps the sender's line breaks, and long words wrap instead of overflowing */
+.admin-messages__body { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.admin-messages__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+@media (min-width: 600px) {
+  .admin-messages__meta { justify-items: end; }
+}
