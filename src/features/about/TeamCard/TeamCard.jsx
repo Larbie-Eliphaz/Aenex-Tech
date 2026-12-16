@@ -11,8 +11,20 @@ function getInitials(name) {
     .toUpperCase()
 }
 
+function toExternalUrl(value) {
+  if (!value) return null
+  const url = /^https?:\/\//i.test(value) ? value : `https://${value}`
+  try {
+    const parsed = new URL(url)
+    return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null
+  } catch {
+    return null
+  }
+}
+
 // variant: 'cover' (full-width photo) or 'round' (circular photo)
 export default function TeamCard({ name, role, bio, photo, portfolio, variant = 'cover' }) {
+  const portfolioUrl = toExternalUrl(portfolio)
   return (
     <article className={`team-card team-card--${variant}`}>
       <div className="team-card__cover">
@@ -30,18 +42,18 @@ export default function TeamCard({ name, role, bio, photo, portfolio, variant = 
         <p className="team-card__role">{role}</p>
         <p className="team-card__bio">{bio}</p>
 
-        {portfolio && (
-          <a
-            href={portfolio}
-            className="team-card__more"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read more
-            <ArrowUpRight size={16} aria-hidden="true" />
-            <span className="team-card__sr"> about {name} (opens their portfolio in a new tab)</span>
-          </a>
-        )}
+        {portfolioUrl && (
+        <a
+          href={portfolioUrl}
+          className="team-card__more"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read more
+          <ArrowUpRight size={16} aria-hidden="true" />
+          <span className="team-card__sr"> about {name} (opens their portfolio in a new tab)</span>
+        </a>
+      )}
       </div>
     </article>
   )
