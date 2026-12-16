@@ -1,0 +1,67 @@
+export const posts = [
+  {
+    _id: '1',
+    title: 'Welcome to the Aenex Tech Blog',
+    slug: 'welcome-to-the-aenex-tech-blog',
+    excerpt: 'Why we started this blog and what you can expect from it.',
+    content:
+      'This is where we share what we are building, what we are learning and the projects we have shipped.\n\nExpect behind-the-scenes write-ups, lessons from client work and practical tips on design and development.\n\nReplace this post with your real welcome message.',
+    category: 'Company News',
+    tags: ['announcement', 'startup'],
+    author: 'Aenex Team',
+    accent: 'indigo',
+    createdAt: '2026-12-01T10:00:00Z',
+  },
+  {
+    _id: '2',
+    title: 'Launching Our First Client Web App',
+    slug: 'launching-our-first-client-web-app',
+    excerpt: 'How we took an idea from sketch to production on the MERN stack.',
+    content:
+      'Every project starts with a conversation. For this one, the client needed a dashboard to manage orders and customers.\n\nWe sketched the flows, designed the screens, built the API with Express and MongoDB, and shipped the interface in React.\n\nThe biggest lesson: agree on the smallest useful version first, then grow it.',
+    category: 'Web Apps',
+    tags: ['react', 'mern', 'deployment'],
+    author: 'Aenex Team',
+    accent: 'teal',
+    createdAt: '2026-12-05T09:00:00Z',
+  },
+  {
+    _id: '3',
+    title: '5 Infographic Mistakes That Hide Your Message',
+    slug: '5-infographic-mistakes-that-hide-your-message',
+    excerpt: 'Clear visuals beat busy ones. Here is what to avoid.',
+    content:
+      'An infographic should be understood in seconds.\n\nThe common mistakes are too much text, too many colours, weak hierarchy, unreadable fonts and no clear takeaway.\n\nStart with one message, then design everything to serve it.',
+    category: 'Design',
+    tags: ['infographics', 'branding'],
+    author: 'Aenex Team',
+    accent: 'orange',
+    createdAt: '2026-12-08T14:30:00Z',
+  },
+  {
+    _id: '4',
+    title: 'Why Every Business Website Needs Maintenance',
+    slug: 'why-every-business-website-needs-maintenance',
+    excerpt: 'Launching is only the beginning. Here is what keeps a site healthy.',
+    content:
+      'A website is not a poster you print once. Software ages, plugins get vulnerabilities and content goes stale.\n\nRegular updates, backups and monitoring protect your reputation and your search ranking.\n\nA small monthly routine prevents most emergencies.',
+    category: 'Website Maintenance',
+    tags: ['security', 'backups'],
+    author: 'Aenex Team',
+    accent: 'indigo',
+    createdAt: '2026-12-10T11:00:00Z',
+  },
+  {
+    _id: '5',
+    title: 'From Laptop to Live: A Simple Cloud Deployment Checklist',
+    slug: 'from-laptop-to-live-cloud-deployment-checklist',
+    excerpt: 'The steps we follow before every launch.',
+    content:
+      'Before an app goes live, we check environment variables, database backups, HTTPS, error logging and a rollback plan.\n\nAutomating deployment with CI/CD removes human error and makes releases boring, which is exactly what you want.',
+    category: 'Cloud Deployment',
+    tags: ['cloud', 'ci-cd'],
+    author: 'Aenex Team',
+    accent: 'teal',
+    createdAt: '2026-12-12T08:00:00Z',
+  },
+]

@@ -1,0 +1,12 @@
+.portfolio__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.portfolio__count {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}

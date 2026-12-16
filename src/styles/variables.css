@@ -1,27 +1,34 @@
 :root {
-  /* Brand (placeholders until we lock the Aenex palette) */
-  --color-brand-50: #eef6ff;
-  --color-brand-500: #2563eb;
-  --color-brand-700: #1d4ed8;
+  /* PLACEHOLDER BRAND COLORS: swap these when the Aenex palette is ready */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-500: #4f46e5; /* "smart tech": indigo */
+  --color-brand-700: #3730a3;
+  --color-accent-500: #f97316; /* "bold ideas": orange */
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+
   --color-ink: #0f172a;
   --color-muted: #64748b;
   --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
   --color-border: #e2e8f0;
 
-  /* Typography */
-  --font-display: 'Poppins', sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 
-  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
+  --space-7: 6rem;
 
-  /* Misc */
   --radius: 0.75rem;
+  --radius-pill: 999px;
   --shadow: 0 4px 16px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.14);
   --container-width: 72rem;
 }

@@ -1,0 +1,22 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout__main { flex: 1; }
+
+/* Accessibility: visible only when focused with the keyboard */
+.layout__skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-brand-500);
+  color: #fff;
+  border-radius: var(--radius);
+}
+
+.layout__skip:focus { top: 1rem; }
+.layout__main:focus { outline: none; }
