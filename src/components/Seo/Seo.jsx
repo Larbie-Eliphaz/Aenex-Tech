@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const SITE_NAME = 'Aenex Tech'
-const SITE_URL = 'https://www.aenextech.com' // placeholder, replace with your real domain
+const SITE_URL = 'https://aenextech.netlify.app'
 const DEFAULT_DESCRIPTION =
   'Aenex Tech: where bold ideas meet smart tech. Infographics and multimedia, websites, web apps, mobile apps, maintenance and cloud deployment.'
 
