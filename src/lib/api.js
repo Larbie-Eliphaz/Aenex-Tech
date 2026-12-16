@@ -1,53 +1,61 @@
-import { posts } from '@/data/posts'
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '')
 
-// Simulates network delay so we can build real loading states now
-const delay = (ms = 400) => new Promise((resolve) => setTimeout(resolve, ms))
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status // 0 means the server could not be reached
+  }
+}
 
-const newestFirst = (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+async function request(path, { method = 'GET', body, timeout = 15000 } = {}) {
+  if (!API_URL) {
+    throw new ApiError(0, 'VITE_API_URL is not set. Add it to your .env file and restart.')
+  }
 
-export async function getPosts() {
-  await delay()
-  return [...posts].sort(newestFirst)
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeout)
+
+  let res
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    })
+  } catch (err) {
+    throw new ApiError(
+      0,
+      err.name === 'AbortError'
+        ? 'The server took too long to respond. Please try again.'
+        : 'Could not reach the server. Please check your connection.',
+    )
+  } finally {
+    clearTimeout(timer)
+  }
+
+  const data = res.status === 204 ? null : await res.json().catch(() => null)
+
+  if (!res.ok) {
+    throw new ApiError(res.status, data?.message ?? 'Something went wrong.')
+  }
+  return data
+}
+
+export function getPosts() {
+  return request('/posts')
 }
 
 export async function getPostBySlug(slug) {
-  await delay()
-  return posts.find((p) => p.slug === slug) ?? null
+  try {
+    return await request(`/posts/${encodeURIComponent(slug)}`)
+  } catch (err) {
+    if (err.status === 404) return null // the page shows "Post not found"
+    throw err
+  }
 }
 
-/* LATER, when the backend exists, only this file changes:
-
-const API = import.meta.env.VITE_API_URL
-
-export async function getPosts() {
-  const res = await fetch(`${API}/posts`)
-  if (!res.ok) throw new Error('Failed to load posts')
-  return res.json()
+export function sendMessage(payload) {
+  return request('/contact', { method: 'POST', body: payload })
 }
-
-export async function getPostBySlug(slug) {
-  const res = await fetch(`${API}/posts/${slug}`)
-  if (res.status === 404) return null
-  if (!res.ok) throw new Error('Failed to load post')
-  return res.json()
-}
-*/
-
-export async function sendMessage(payload) {
-  await delay(800)
-  console.log('Mock message sent:', payload) // visible in the browser console
-  return { ok: true }
-}
-
-/* LATER, with the backend:
-
-export async function sendMessage(payload) {
-  const res = await fetch(`${API}/contact`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
-  if (!res.ok) throw new Error('Failed to send message')
-  return res.json()
-}
-*/
