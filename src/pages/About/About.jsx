@@ -1,58 +1,69 @@
-import PageHeader from "@/components/ui/PageHeader/PageHeader";
-import Section from "@/components/ui/Section/Section";
-import CtaBand from "@/components/ui/CtaBand/CtaBand";
-import ValueCard from "@/features/about/ValueCard/ValueCard";
-import TeamCard from "@/features/about/TeamCard/TeamCard";
-import ProcessSteps from "@/features/services/ProcessSteps/ProcessSteps";
-import { values } from "@/data/values";
-import { team } from "@/data/team";
-import { processSteps } from "@/data/process";
+import PageHeader from '@/components/ui/PageHeader/PageHeader'
+import Section from '@/components/ui/Section/Section'
+import CtaBand from '@/components/ui/CtaBand/CtaBand'
+import Card from '@/components/ui/Card/Card'
 import Seo from '@/components/Seo/Seo'
-import "./About.css";
+import ValueCard from '@/features/about/ValueCard/ValueCard'
+import TeamCard from '@/features/about/TeamCard/TeamCard'
+import ProcessSteps from '@/features/services/ProcessSteps/ProcessSteps'
+import { values } from '@/data/values'
+import { team } from '@/data/team'
+import { processSteps } from '@/data/process'
+import './About.css'
 
 export default function About() {
   return (
     <>
       <Seo
         title="About us"
-        description="Meet Aenex Tech, a startup combining creative design and solid engineering to turn bold ideas into reliable digital products."
+        description="Aenex Tech is a four-person team bringing web engineering, mobile apps, infographics and multimedia production under one roof."
       />
+
       <PageHeader
         eyebrow="About Aenex Tech"
         title="Where bold ideas meet smart tech"
-        subtitle="We are a startup technology company helping businesses and creators build their presence online."
+        subtitle="One team for web, mobile, infographics and multimedia, so your ideas ship as one cohesive experience."
       />
 
-      {/* Mission and story */}
+      {/* Story */}
       <Section>
         <div className="about__story">
-          <div>
-            <h2 className="about__heading">Our mission</h2>
+          <h2 className="about__heading">Our story</h2>
+          <p className="about__text">
+            Aenex Tech started with a simple realization: great ideas often stall when digital
+            execution is fragmented across disconnected vendors. Founded by a tight-knit team of
+            four builders, designers, and visual storytellers, we bring web engineering, mobile app
+            development, infographics, and multimedia production under one roof.
+          </p>
+          <p className="about__text">
+            Today, Aenex Tech partners with growing businesses and ambitious organizations to turn
+            complex concepts into cohesive, high-impact digital experiences from day one.
+          </p>
+        </div>
+
+        <div className="about__purpose">
+          <Card className="about__card">
+            <h2 className="about__card-title">Our mission</h2>
             <p className="about__text">
-              To turn bold ideas into reliable digital products. We combine
-              creative design with solid engineering so businesses of any size
-              can look professional and run smoothly online.
+              To empower organizations with unified digital solutions, blending seamless web and
+              mobile engineering with compelling visual storytelling to simplify complexity and
+              drive measurable growth.
             </p>
-          </div>
-          <div>
-            <h2 className="about__heading">Our story</h2>
+          </Card>
+          <Card className="about__card">
+            <h2 className="about__card-title">Our vision</h2>
             <p className="about__text">
-              Aenex Tech started with a simple belief: good design and good code
-              belong together. Today we offer infographics and multimedia,
-              websites, web and mobile apps, maintenance and cloud deployment,
-              so our clients have one team for the whole journey.
+              To become the leading creative technology partner for ambitious brands, recognized
+              for setting the standard where intuitive software meets unforgettable visual
+              communication.
             </p>
-            <p className="about__text">
-              Replace this paragraph with your real founding story when you are
-              ready.
-            </p>
-          </div>
+          </Card>
         </div>
       </Section>
 
       {/* Values */}
       <Section
-        title="What we stand for"
+        title="Core values"
         subtitle="The principles behind every project we take on."
         alt
       >
@@ -72,7 +83,7 @@ export default function About() {
       </Section>
 
       {/* Team */}
-      <Section title="Meet the team" subtitle="The people behind the work." alt>
+      <Section title="Meet the team" subtitle="The four people behind the work." alt>
         <div className="about__grid about__grid--team">
           {team.map((member) => (
             <TeamCard key={member.id} {...member} />
@@ -86,5 +97,5 @@ export default function About() {
         label="Start a conversation"
       />
     </>
-  );
+  )
 }
