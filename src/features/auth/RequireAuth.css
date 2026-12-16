@@ -1,0 +1,6 @@
+.require-auth__status {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: var(--color-muted);
+}
