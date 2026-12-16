@@ -8,9 +8,10 @@ import routes from './routes/index.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 
 const app = express()
+app.set('trust proxy', 1)
 
 app.use(helmet())
-app.use(cors({ origin: env.clientUrl }))
+app.use(cors({ origin: env.clientUrls }))
 app.use(express.json({ limit: '1mb' }))
 if (env.nodeEnv !== 'test') app.use(morgan('dev'))
 
