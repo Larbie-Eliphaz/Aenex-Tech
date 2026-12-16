@@ -43,7 +43,7 @@ export function setUnauthorizedHandler(fn) {
 
 /* ---------- Core request helper ---------- */
 
-async function request(path, { method = 'GET', body, auth = false, timeout = 15000 } = {}) {
+async function request(path, { method = 'GET', body, auth = false, timeout = 60000 } = {}) {
   if (!API_URL) {
     throw new ApiError(0, 'VITE_API_URL is not set. Add it to your .env file and restart.')
   }
