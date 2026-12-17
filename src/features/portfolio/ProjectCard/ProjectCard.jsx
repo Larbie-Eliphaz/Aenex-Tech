@@ -3,19 +3,26 @@ import Badge from "@/components/ui/Badge/Badge";
 import "./ProjectCard.css";
 
 export default function ProjectCard({
+  slug,
   title,
   category,
   summary,
   tags,
+  image,
+  imageAlt,
   accent = "indigo",
   showLink = true,
 }) {
   return (
     <article className="project-card">
       <div className={`project-card__cover project-card__cover--${accent}`}>
-        <span className="project-card__initial" aria-hidden="true">
-          {title.charAt(0)}
-        </span>
+        {image ? (
+          <img className="project-card__image" src={image} alt={imageAlt || ''} loading="lazy" />
+        ) : (
+          <span className="project-card__initial" aria-hidden="true">
+            {title.charAt(0)}
+          </span>
+        )}
       </div>
       <div className="project-card__body">
         <Badge>{category}</Badge>
@@ -27,7 +34,7 @@ export default function ProjectCard({
           ))}
         </ul>
         {showLink && (
-          <Link to="/portfolio" className="project-card__link">
+          <Link to={`/portfolio/${slug}`} className="project-card__link">
             View project →
           </Link>
         )}

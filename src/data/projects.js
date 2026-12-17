@@ -1,5 +1,20 @@
 export const projects = [
   {
+    id: 'royal-wheels',
+    slug: 'royal-wheels-car-rental-sales-platform',
+    title: 'Royal Wheels Car Rental & Sales Platform',
+    category: 'E-commerce',
+    summary: 'A car rental and sales platform featuring order management and integrated payments.',
+    description:
+      'Royal Wheels brings vehicle discovery, rentals, sales, order management and payments together in one platform, making it easier for customers to find and book the right car.',
+    tags: ['Car rentals', 'Order management', 'Payments'],
+    image:
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85',
+    imageAlt: 'Luxury vehicle featured on the Royal Wheels platform',
+    hostedUrl: 'https://royalwheels.netlify.app/',
+    accent: 'indigo',
+  },
+  {
     id: '1',
     slug: 'sample-ecommerce-platform',
     title: 'Sample E-commerce Platform',

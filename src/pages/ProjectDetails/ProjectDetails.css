@@ -1,0 +1,87 @@
+.project-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(86dvh, 52rem);
+  padding: 0;
+  overflow: auto;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: 0 2rem 6rem rgb(15 23 42 / 0.35);
+  animation: project-modal-pop 0.22s ease-out both;
+}
+
+.project-modal::backdrop {
+  background: rgb(15 23 42 / 0.68);
+  backdrop-filter: blur(4px);
+}
+
+.project-modal__close {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0.25rem 1rem rgb(15 23 42 / 0.18);
+}
+
+.project-modal__image {
+  display: block;
+  width: 100%;
+  max-height: 17rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-modal__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: clamp(var(--space-4), 5vw, var(--space-6));
+}
+
+.project-modal__title { font-size: clamp(1.6rem, 5vw, 2.25rem); }
+.project-modal__description { color: var(--color-muted); }
+
+.project-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.project-modal__tags li {
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-muted);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+}
+
+.project-modal__content .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@keyframes project-modal-pop {
+  from { opacity: 0; transform: translateY(1rem) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-modal { animation: none; }
+}
