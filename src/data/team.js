@@ -13,7 +13,7 @@ export const team = [
     role: "Lead UI/UX Designer & Multimedia Producer",
     bio: "Combining intuitive interface design with compelling visual storytelling, Mr. Augustine Appiah shapes how users see, feel, and interact with Aenex Tech’s work. They lead product UI/UX, data-driven infographics, and multimedia production—turning complex concepts into clear, engaging visual experiences.",
     portfolio: "augustine-appiah-portfolio.netlify.app",
-    photo:'/team/augmay.png'
+    photo:'/team/ausmay.png'
   },
   {
     id: "3",
