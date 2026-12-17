@@ -4,7 +4,7 @@ export const team = [
     name: "Paintsil K. Lawrence",
     role: "Cloud Infrastructure Engineer",
     bio: "Paintsil Kofi Lawrence architects the cloud backbone that keeps Aenex Tech’s applications fast, secure, and always online. From automated deployment pipelines and server scaling to database optimization and cloud security, they ensure every platform runs reliably under real-world demand.",
-    portfolio: "paintsil-kofi-lawrence-portfolio.netlify.app",
+    portfolio: "https://paintsilportfolio.netlify.app/",
     photo: "/team/paintsil.jpeg",
   },
   {
