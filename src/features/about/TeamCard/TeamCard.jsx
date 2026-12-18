@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight } from 'lucide-react'
 import './TeamCard.css'
 
 function getInitials(name) {
@@ -11,20 +12,8 @@ function getInitials(name) {
     .toUpperCase()
 }
 
-function toExternalUrl(value) {
-  if (!value) return null
-  const url = /^https?:\/\//i.test(value) ? value : `https://${value}`
-  try {
-    const parsed = new URL(url)
-    return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null
-  } catch {
-    return null
-  }
-}
-
 // variant: 'cover' (full-width photo) or 'round' (circular photo)
-export default function TeamCard({ name, role, bio, photo, portfolio, variant = 'cover' }) {
-  const portfolioUrl = toExternalUrl(portfolio)
+export default function TeamCard({ id, name, role, bio, photo, variant = 'cover' }) {
   return (
     <article className={`team-card team-card--${variant}`}>
       <div className="team-card__cover">
@@ -42,18 +31,11 @@ export default function TeamCard({ name, role, bio, photo, portfolio, variant = 
         <p className="team-card__role">{role}</p>
         <p className="team-card__bio">{bio}</p>
 
-        {portfolioUrl && (
-        <a
-          href={portfolioUrl}
-          className="team-card__more"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link to={`/about/${id}`} className="team-card__more">
           Read more
-          <ArrowUpRight size={16} aria-hidden="true" />
-          <span className="team-card__sr"> about {name} (opens their portfolio in a new tab)</span>
-        </a>
-      )}
+          <ArrowRight size={16} aria-hidden="true" />
+          <span className="team-card__sr"> about {name}</span>
+        </Link>
       </div>
     </article>
   )

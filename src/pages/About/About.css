@@ -23,20 +23,24 @@
 }
 
 .about__grid--team {
-  grid-template-columns: 1fr; /* phones */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
   max-width: 72rem;
   margin-inline: auto;
 }
 
+.about__grid--team > * {
+  flex: 1 1 100%;
+}
+
 @media (min-width: 600px) {
-  .about__grid--team { grid-template-columns: repeat(2, 1fr); }
+  .about__grid--team > * { flex-basis: calc((100% - 1.5rem) / 2); }
 }
 
 @media (min-width: 1000px) {
-  .about__grid--team { grid-template-columns: repeat(4, 1fr); }
+  .about__grid--team > * { flex-basis: calc((100% - 3rem) / 3); }
 }
-
-
 
 @media (min-width: 768px) {
   .about__purpose { grid-template-columns: 1fr 1fr; }

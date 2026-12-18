@@ -9,6 +9,7 @@ import ProcessSteps from '@/features/services/ProcessSteps/ProcessSteps'
 import { values } from '@/data/values'
 import { team } from '@/data/team'
 import { processSteps } from '@/data/process'
+import { Outlet } from 'react-router'
 import './About.css'
 
 export default function About() {
@@ -96,6 +97,7 @@ export default function About() {
         text="We would love to hear about your project."
         label="Start a conversation"
       />
+      <Outlet />
     </>
   )
 }
