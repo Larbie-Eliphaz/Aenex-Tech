@@ -9,6 +9,7 @@ import ProcessSteps from '@/features/services/ProcessSteps/ProcessSteps'
 import { values } from '@/data/values'
 import { team } from '@/data/team'
 import { processSteps } from '@/data/process'
+import { Outlet } from 'react-router'
 import './About.css'
 
 export default function About() {
@@ -83,7 +84,7 @@ export default function About() {
       </Section>
 
       {/* Team */}
-      <Section title="Meet the team" subtitle="The four people behind the work." alt>
+      <Section title="Meet the team" subtitle="The five people behind the work." alt>
         <div className="about__grid about__grid--team">
           {team.map((member) => (
             <TeamCard key={member.id} {...member} />
@@ -96,6 +97,7 @@ export default function About() {
         text="We would love to hear about your project."
         label="Start a conversation"
       />
+      <Outlet />
     </>
   )
 }

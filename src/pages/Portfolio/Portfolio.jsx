@@ -6,6 +6,7 @@ import CategoryFilter from "@/features/portfolio/CategoryFilter/CategoryFilter";
 import ProjectCard from "@/features/portfolio/ProjectCard/ProjectCard";
 import { projects } from "@/data/projects";
 import Seo from '@/components/Seo/Seo'
+import { Outlet } from 'react-router'
 import "./Portfolio.css";
 
 const categories = ["All", ...new Set(projects.map((p) => p.category))];
@@ -37,7 +38,7 @@ export default function Portfolio() {
 
         <div className="portfolio__grid">
           {visible.map((p) => (
-            <ProjectCard key={p.id} {...p} showLink={false} />
+            <ProjectCard key={p.id} {...p} />
           ))}
         </div>
 
@@ -52,6 +53,7 @@ export default function Portfolio() {
         text="Let's talk about what you want to build."
         label="Start a project"
       />
+      <Outlet />
     </>
   );
 }
