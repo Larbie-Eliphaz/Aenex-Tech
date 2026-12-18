@@ -44,4 +44,19 @@ export const projects = [
     hostedUrl: "https://example.com/sample-school-portal",
     accent: "teal",
   },
+  {
+    id: "trusted-works-borehole-drilling",
+    slug: "trusted-works-borehole-drilling",
+    title: "Trusted Works Borehole Drilling Website",
+    category: "Website Building",
+    summary:
+      "A professional website for a licensed and insured borehole drilling contractor.",
+    description:
+      "A website for Trusted Works Ltd, a licensed and insured drilling contractor established in 2009. It presents professional borehole drilling, casing and pump installation services, site assessments, transparent pricing and completed work, while helping customers request quotes and make service enquiries.",
+    tags: ["Website", "Drilling Services", "Lead Generation"],
+    image: "/projects/trusted-works-borehole-drilling.jpeg",
+    imageAlt: "Trusted Works Ltd borehole drilling website homepage",
+    hostedUrl: "https://example.com/trusted-works-borehole-drilling",
+    accent: "indigo",
+  },
 ];
