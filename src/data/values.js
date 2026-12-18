@@ -9,7 +9,7 @@ export const values = [
   },
   {
     title: 'Agile Ownership',
-    text: 'As a lean four-person team, every member takes direct accountability from initial sketch to final deployment, moving fast without cutting corners.',
+    text: 'As a lean five-person team, every member takes direct accountability from initial sketch to final deployment, moving fast without cutting corners.',
     icon: Zap,
   },
   {

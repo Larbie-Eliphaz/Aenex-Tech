@@ -84,7 +84,7 @@ export default function About() {
       </Section>
 
       {/* Team */}
-      <Section title="Meet the team" subtitle="The four people behind the work." alt>
+      <Section title="Meet the team" subtitle="The five people behind the work." alt>
         <div className="about__grid about__grid--team">
           {team.map((member) => (
             <TeamCard key={member.id} {...member} />
