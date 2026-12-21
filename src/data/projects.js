@@ -59,4 +59,19 @@ export const projects = [
     hostedUrl: "https://example.com/trusted-works-borehole-drilling",
     accent: "indigo",
   },
+  {
+    id: "seemoore-eye-care",
+    slug: "seemoore-eye-care-centre",
+    title: "SeeMoore Eye Care Centre Website",
+    category: "Website Building",
+    summary:
+      "A friendly, appointment-focused website for a professional eye care centre.",
+    description:
+      "A website for SeeMoore Eye Care Centre that presents its clinical eye services, affordable vision care and appointment options. It introduces the centre's approach to protecting and enhancing vision and helps patients learn about services such as refraction and explore ways to book care.",
+    tags: ["Eye Care", "Healthcare", "Appointments"],
+    image: "/projects/seemoore-eye-care.png",
+    imageAlt: "SeeMoore Eye Care Centre website homepage",
+    hostedUrl: "https://seemooreeyecare.com/",
+    accent: "indigo",
+  },
 ];
