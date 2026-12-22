@@ -55,6 +55,24 @@
   .home-hero { padding-block: var(--space-7); }
 }
 
+@media (max-width: 600px) {
+  .home-hero__actions {
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .home-hero__actions .btn {
+    min-height: 2.35rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .home-hero__actions .btn--lg {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+  }
+}
+
 .home-platforms {
   min-height: 48rem;
   overflow: hidden;
