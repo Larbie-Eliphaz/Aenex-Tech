@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { FileText, Inbox, LogOut } from 'lucide-react'
 import Logo from '@/components/ui/Logo/Logo'
 import Seo from '@/components/Seo/Seo'
@@ -12,6 +12,7 @@ const links = [
 
 export default function AdminLayout() {
   const { user, logout } = useAuth()
+  const { pathname } = useLocation()
 
   return (
     <div className="admin">
@@ -48,7 +49,7 @@ export default function AdminLayout() {
         </div>
       </aside>
 
-      <main className="admin__main">
+      <main className="admin__main" key={pathname}>
         <Outlet />
       </main>
     </div>

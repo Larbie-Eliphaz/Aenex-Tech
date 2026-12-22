@@ -28,7 +28,7 @@ export const team = [
   {
     id: "4",
     name: "Quaye N. Isaac",
-    role: "Lead Full-Stack Web Developer",
+    role: "Lead Backend Developer",
     bio: "Focused on turning complex ideas into responsive, reliable web applications, Isaac N. Quaye leads end-to-end web architecture and frontend-to-backend integration at Aenex Tech. With a sharp eye for performance and clean code, they ensure every digital product is built to scale smoothly from day one.",
     portfolio: "isaac-nii-quaye-portfolio.netlify.app",
     photo:'/team/nii.png'
