@@ -5,6 +5,35 @@
 }
 
 .layout__main { flex: 1; }
+.layout__route { animation: route-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout__route { animation: none; }
+  .page-reveal,
+  .page-reveal--visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
 /* Accessibility: visible only when focused with the keyboard */
 .layout__skip {

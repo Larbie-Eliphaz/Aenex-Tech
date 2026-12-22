@@ -17,10 +17,28 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
   outline-offset: 2px;
 }
 
+.layout__main [class*="card"],
+.admin__main [class*="card"],
+.login [class*="card"] {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.layout__main [class*="card"]:hover,
+.admin__main [class*="card"]:hover,
+.login [class*="card"]:hover {
+  transform: translateY(-3px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .layout__main [class*="card"],
+  .admin__main [class*="card"],
+  .login [class*="card"] {
+    transform: none !important;
   }
 }

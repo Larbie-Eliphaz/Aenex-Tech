@@ -2,7 +2,9 @@ import { Link } from "react-router";
 import Logo from "@/components/ui/Logo/Logo";
 import { navLinks } from "@/data/navLinks";
 import SocialIcon from "@/components/ui/SocialIcon/SocialIcon";
+import TypewriterText from "@/components/ui/TypewriterText/TypewriterText";
 import { socials } from "@/data/socials";
+import { useLocation } from "react-router";
 import "./Footer.css";
 
 const services = [
@@ -15,12 +17,16 @@ const services = [
 ];
 
 export default function Footer() {
+  const { pathname } = useLocation();
+
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__about">
           <Logo light />
-          <p className="footer__tagline">Where bold ideas meet smart tech.</p>
+          <p className="footer__tagline">
+            <TypewriterText key={pathname} text="Where bold ideas meet smart tech." />
+          </p>
 
           <ul className="footer__socials" aria-label="Social media">
             {socials.map((s) => (
