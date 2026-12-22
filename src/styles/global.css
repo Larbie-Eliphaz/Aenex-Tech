@@ -20,13 +20,58 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
 .layout__main [class*="card"],
 .admin__main [class*="card"],
 .login [class*="card"] {
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.layout__main [class*="card"]::after,
+.admin__main [class*="card"]::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -70% 35%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(129 140 248 / 0.18), transparent 68%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .layout__main [class*="card"]:hover,
 .admin__main [class*="card"]:hover,
 .login [class*="card"]:hover {
-  transform: translateY(-3px);
+  transform: translateY(-6px) rotateX(1deg);
+  box-shadow: 0 18px 38px rgb(15 23 42 / 0.13);
+  border-color: rgb(129 140 248 / 0.45);
+}
+
+.layout__main [class*="card"]:hover::after,
+.admin__main [class*="card"]:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.layout__main [class*="item"],
+.layout__main [class*="project"],
+.layout__main [class*="post"],
+.layout__main [class*="member"],
+.layout__main [class*="value"],
+.layout__main [class*="step"] {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.layout__main [class*="item"]:hover,
+.layout__main [class*="project"]:hover,
+.layout__main [class*="post"]:hover,
+.layout__main [class*="member"]:hover,
+.layout__main [class*="value"]:hover,
+.layout__main [class*="step"]:hover {
+  transform: translateY(-5px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,6 +84,15 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; }
   .layout__main [class*="card"],
   .admin__main [class*="card"],
   .login [class*="card"] {
+    transform: none !important;
+  }
+
+  .layout__main [class*="item"],
+  .layout__main [class*="project"],
+  .layout__main [class*="post"],
+  .layout__main [class*="member"],
+  .layout__main [class*="value"],
+  .layout__main [class*="step"] {
     transform: none !important;
   }
 }
